@@ -94,6 +94,7 @@ class TestExtractProfileImageUrl:
             "https://media.licdn.com/dms/image/v2/example/profile.jpg"
         )
 
+        assert mock_page.evaluate.await_args is not None
         script = mock_page.evaluate.await_args.args[0]
         assert "srcset" in script
         assert "profile-displayphoto" in script

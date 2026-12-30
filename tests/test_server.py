@@ -2,6 +2,7 @@ import asyncio
 import json
 import subprocess
 import sys
+from importlib.metadata import version
 from pathlib import Path
 from types import SimpleNamespace
 from typing import Any
@@ -11,6 +12,7 @@ import mcp.types as mt
 import pytest
 from fastmcp import Client, FastMCP
 from fastmcp.server.middleware import MiddlewareContext
+from packaging.version import Version
 
 import linkedin_mcp_server.server as server_module
 from linkedin_mcp_server import __version__
@@ -768,7 +770,12 @@ class TestProxyRole:
     @pytest.mark.parametrize(
         ("mode", "says"),
         [
-            ("legacy", "something unrelated broke"),
+            (
+                "legacy",
+                "Internal server error"
+                if Version(version("mcp")) >= Version("2.4.0")
+                else "something unrelated broke",
+            ),
             ("auto", "Internal server error"),
         ],
         ids=["handshake era", "2026-07-28 era"],
